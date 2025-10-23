@@ -1,0 +1,64 @@
+{
+  "name": "jira-reporting",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/EricHoftiezerACN/jira-reporting#readme",
+  "bugs": {
+    "url": "https://github.com/EricHoftiezerACN/jira-reporting/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EricHoftiezerACN/jira-reporting.git"
+  },
+  "license": "ISC",
+  "author": "Eric Hoftiezer",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "dev": "NODE_OPTIONS='--enable-source-maps' tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "clean": "rimraf dist .tsbuildinfo",
+    "prepare": "simple-git-hooks",
+    "precommit": "npm run lint && npm run format:check",
+    "format:check": "prettier --check .",
+    "test:watch": "vitest --watch",
+    "test:cov": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/node": "^24.9.1",
+    "@vitest/coverage-v8": "^4.0.2",
+    "dotenv-cli": "^10.0.0",
+    "eslint": "^9.38.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "globals": "^16.4.0",
+    "jiti": "^2.6.1",
+    "lint-staged": "^16.2.6",
+    "pino-pretty": "^13.1.2",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "simple-git-hooks": "^2.13.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vitest": "^4.0.2"
+  },
+  "lint-staged": {
+    "**/*": "prettier --write"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run precommit"
+  },
+  "dependencies": {
+    "pino": "^10.1.0",
+    "source-map-support": "^0.5.21",
+    "zod": "^4.1.12"
+  }
+}
